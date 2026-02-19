@@ -1,0 +1,27 @@
+{
+  "religion": "islam",
+  "book": "Quran",
+  "surah_number": 108,
+  "surah_name": "Al-Kawthar",
+  "arabic_name": "سُورَةُ الكَوۡثَرِ",
+  "revelation_type": "Meccan",
+  "total_verses": 3,
+  "audio_url": "https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/108.mp3",
+  "verses": [
+    {
+      "number": 1,
+      "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+      "translation": "Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak."
+    },
+    {
+      "number": 2,
+      "arabic": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "translation": "Maka dirikanlah shalat karena Tuhanmu; dan berkorbanlah."
+    },
+    {
+      "number": 3,
+      "arabic": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+      "translation": "Sesungguhnya orang-orang yang membenci kamu dialah yang terputus."
+    }
+  ]
+}

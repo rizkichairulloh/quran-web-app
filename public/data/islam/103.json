@@ -1,0 +1,27 @@
+{
+  "religion": "islam",
+  "book": "Quran",
+  "surah_number": 103,
+  "surah_name": "Al-Asr",
+  "arabic_name": "سُورَةُ العَصۡرِ",
+  "revelation_type": "Meccan",
+  "total_verses": 3,
+  "audio_url": "https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/103.mp3",
+  "verses": [
+    {
+      "number": 1,
+      "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ",
+      "translation": "Demi masa."
+    },
+    {
+      "number": 2,
+      "arabic": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+      "translation": "Sesungguhnya manusia itu benar-benar dalam kerugian,"
+    },
+    {
+      "number": 3,
+      "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+      "translation": "kecuali orang-orang yang beriman dan mengerjakan amal saleh dan nasehat menasehati supaya mentaati kebenaran dan nasehat menasehati supaya menetapi kesabaran."
+    }
+  ]
+}
