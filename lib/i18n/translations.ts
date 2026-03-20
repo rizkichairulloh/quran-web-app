@@ -12,6 +12,7 @@ export const translations = {
         home: "Beranda",
         bookmarks: "Penanda",
         about: "Tentang",
+        mahram: "Edukasi Mahram",
 
         // Surah List
         surahListTitle: "Daftar Surah Al-Quran",
@@ -51,6 +52,7 @@ export const translations = {
         home: "Home",
         bookmarks: "Bookmarks",
         about: "About",
+        mahram: "Mahram Education",
 
         // Surah List
         surahListTitle: "Quran Surah List",

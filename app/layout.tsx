@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Amiri } from "next/font/google"; // Amiri for Arabic
 import "./globals.css";
 import Providers from "@/components/Providers";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
+import Navbar from "@/components/Navbar";
 
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -26,10 +26,8 @@ export default function RootLayout({
     <html lang="id">
       <body className={`${inter.variable} ${amiri.variable} bg-[#F4F1EA] text-[#2C3E30] antialiased`}>
         <Providers>
-          <div className="min-h-screen flex flex-col relative">
-            <header className="relative">
-              <LanguageSwitcher />
-            </header>
+          <div className="min-h-screen flex flex-col relative text-zinc-900">
+            <Navbar />
             <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               {children}
             </main>
