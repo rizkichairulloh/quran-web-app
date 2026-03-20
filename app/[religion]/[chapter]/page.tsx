@@ -4,10 +4,14 @@ import ChapterContent from '@/components/ChapterContent';
 import { Metadata } from 'next';
 
 
+interface Surah {
+    id: number;
+}
+
 // Generate params for static export
 export async function generateStaticParams() {
     const surahs = await getSurahs('islam');
-    return surahs.map((surah: any) => ({
+    return surahs.map((surah: Surah) => ({
         religion: 'islam',
         chapter: surah.id.toString(),
     }));

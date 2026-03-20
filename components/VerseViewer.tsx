@@ -20,6 +20,13 @@ interface VerseViewerProps {
     showTranslation?: boolean;
 }
 
+interface BookmarkData {
+    surahName: string;
+    verseNumber: number;
+    surahId: number;
+    timestamp: number;
+}
+
 export default function VerseViewer({
     verse,
     surahName,
@@ -36,16 +43,18 @@ export default function VerseViewer({
         // Check if bookmarked
         const bookmarks = JSON.parse(localStorage.getItem("quran_bookmarks") || "[]");
         const exists = bookmarks.some(
-            (b: any) => b.surahName === surahName && b.verseNumber === verse.number
+            (b: BookmarkData) => b.surahName === surahName && b.verseNumber === verse.number
         );
-        setIsBookmarked(exists);
+        // Use a timeout to avoid synchronous setState warning in some environments
+        const timeout = setTimeout(() => setIsBookmarked(exists), 0);
+        return () => clearTimeout(timeout);
     }, [surahName, verse.number]);
 
     const toggleBookmark = () => {
         const bookmarks = JSON.parse(localStorage.getItem("quran_bookmarks") || "[]");
         if (isBookmarked) {
             const newBookmarks = bookmarks.filter(
-                (b: any) => !(b.surahName === surahName && b.verseNumber === verse.number)
+                (b: BookmarkData) => !(b.surahName === surahName && b.verseNumber === verse.number)
             );
             localStorage.setItem("quran_bookmarks", JSON.stringify(newBookmarks));
             setIsBookmarked(false);
@@ -88,32 +97,32 @@ export default function VerseViewer({
     return (
         <div className="py-8 border-b border-gray-100 last:border-0 group">
             {/* Functionality Bar */}
-            <div className="flex items-center justify-between mb-6">
-                <span className="w-8 h-8 flex items-center justify-center bg-[#F4F1EA] text-[#2C3E30] rounded-full text-sm font-medium">
+            <div className="flex items-center justify-between mb-8 sm:mb-6">
+                <span className="w-10 h-10 flex items-center justify-center bg-[#F4F1EA] text-[#2C3E30] rounded-full text-sm font-bold shadow-sm">
                     {verse.number}
                 </span>
-                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-1 sm:gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300">
                     <button
                         onClick={toggleBookmark}
-                        className={`p-2 rounded-full hover:bg-gray-100 transition-colors ${isBookmarked ? "text-[#D4A373]" : "text-gray-400"
+                        className={`p-2.5 sm:p-2 rounded-full hover:bg-gray-100 active:scale-90 transition-all ${isBookmarked ? "text-[#D4A373]" : "text-gray-400"
                             }`}
                         title={t('bookmarks')}
                     >
-                        <Bookmark size={18} fill={isBookmarked ? "currentColor" : "none"} />
+                        <Bookmark size={20} className="sm:w-[18px] sm:h-[18px]" fill={isBookmarked ? "currentColor" : "none"} />
                     </button>
                     <button
                         onClick={copyVerse}
-                        className="p-2 rounded-full hover:bg-gray-100 text-gray-400 transition-colors"
+                        className="p-2.5 sm:p-2 rounded-full hover:bg-gray-100 active:scale-90 text-gray-400 transition-all"
                         title="Copy"
                     >
-                        {copied ? <Check size={18} className="text-green-600" /> : <Copy size={18} />}
+                        {copied ? <Check size={20} className="sm:w-[18px] sm:h-[18px] text-green-600" /> : <Copy size={20} className="sm:w-[18px] sm:h-[18px]" />}
                     </button>
                     <button
                         onClick={shareVerse}
-                        className="p-2 rounded-full hover:bg-gray-100 text-gray-400 transition-colors"
+                        className="p-2.5 sm:p-2 rounded-full hover:bg-gray-100 active:scale-90 text-gray-400 transition-all"
                         title="Share"
                     >
-                        <Share2 size={18} />
+                        <Share2 size={20} className="sm:w-[18px] sm:h-[18px]" />
                     </button>
                 </div>
             </div>

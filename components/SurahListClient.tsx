@@ -35,7 +35,7 @@ export default function SurahListClient({ surahs }: { surahs: Surah[] }) {
             </div>
 
             {/* Search and Filter */}
-            <div className="flex flex-col md:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4">
                 <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                     <input
@@ -43,33 +43,33 @@ export default function SurahListClient({ surahs }: { surahs: Surah[] }) {
                         placeholder={t('searchSurah')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#2C3E30] focus:ring-1 focus:ring-[#2C3E30] outline-none transition-all placeholder:text-gray-400"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#2C3E30] focus:ring-1 focus:ring-[#2C3E30] outline-none transition-all placeholder:text-gray-400 shadow-sm"
                     />
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-hide">
                     <button
                         onClick={() => setFilterType("All")}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filterType === "All"
-                            ? "bg-[#2C3E30] text-white"
-                            : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+                        className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${filterType === "All"
+                            ? "bg-[#2C3E30] text-white shadow-md"
+                            : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-[#2C3E30]/20"
                             }`}
                     >
                         All
                     </button>
                     <button
                         onClick={() => setFilterType("Meccan")}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filterType === "Meccan"
-                            ? "bg-[#2C3E30] text-white"
-                            : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+                        className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${filterType === "Meccan"
+                            ? "bg-[#2C3E30] text-white shadow-md"
+                            : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-[#2C3E30]/20"
                             }`}
                     >
                         {t('mecca')}
                     </button>
                     <button
                         onClick={() => setFilterType("Medinan")}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filterType === "Medinan"
-                            ? "bg-[#2C3E30] text-white"
-                            : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+                        className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${filterType === "Medinan"
+                            ? "bg-[#2C3E30] text-white shadow-md"
+                            : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-[#2C3E30]/20"
                             }`}
                     >
                         {t('medina')}
@@ -78,7 +78,7 @@ export default function SurahListClient({ surahs }: { surahs: Surah[] }) {
             </div>
 
             {/* Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
                 {filteredSurahs.map((surah) => (
                     <SurahCard key={surah.id} surah={surah} />
                 ))}

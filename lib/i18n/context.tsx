@@ -19,7 +19,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         // Determine language from browser or localStorage if available
         const savedLang = localStorage.getItem('quran_app_language') as Language;
         if (savedLang && (savedLang === 'id' || savedLang === 'en')) {
-            setLanguage(savedLang);
+            const timeout = setTimeout(() => setLanguage(savedLang), 0);
+            return () => clearTimeout(timeout);
         }
         // setMounted(true);
     }, []);

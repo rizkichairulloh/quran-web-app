@@ -17,7 +17,11 @@ export async function getSurah(religion: string, chapter: string) {
     return JSON.parse(fileContents);
 }
 
+interface Surah {
+    id: number;
+}
+
 export async function getSurahIds(religion: string = 'islam') {
     const surahs = await getSurahs(religion);
-    return surahs.map((surah: any) => surah.id.toString());
+    return surahs.map((surah: Surah) => surah.id.toString());
 }

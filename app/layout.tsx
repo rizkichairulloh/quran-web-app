@@ -27,10 +27,14 @@ export default function RootLayout({
       <body className={`${inter.variable} ${amiri.variable} bg-[#F4F1EA] text-[#2C3E30] antialiased`}>
         <Providers>
           <div className="min-h-screen flex flex-col relative">
-            <LanguageSwitcher />
-            {children}
-            <footer className="py-6 text-center text-sm text-[#5C6B5F] mt-auto">
-              <p>This platform is created for educational and reading purposes only.</p>
+            <header className="relative">
+              <LanguageSwitcher />
+            </header>
+            <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              {children}
+            </main>
+            <footer className="py-8 text-center text-sm text-[#5C6B5F] mt-auto border-t border-[#2C3E30]/5">
+              <p className="px-4">This platform is created for educational and reading purposes only.</p>
             </footer>
           </div>
         </Providers>

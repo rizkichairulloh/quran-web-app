@@ -18,7 +18,10 @@ export default function BookmarksPage() {
 
     useEffect(() => {
         const saved = JSON.parse(localStorage.getItem("quran_bookmarks") || "[]");
-        setBookmarks(saved.sort((a: Bookmark, b: Bookmark) => b.timestamp - a.timestamp));
+        const timeout = setTimeout(() => {
+            setBookmarks(saved.sort((a: Bookmark, b: Bookmark) => b.timestamp - a.timestamp));
+        }, 0);
+        return () => clearTimeout(timeout);
     }, []);
 
     const removeBookmark = (surahName: string, verseNumber: number) => {
